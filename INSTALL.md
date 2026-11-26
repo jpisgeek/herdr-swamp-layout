@@ -5,6 +5,15 @@
 - Herdr 0.1.12 or later. Start it one time before you install.
 - The `swamp` CLI on `PATH` or in `~/.local/bin`.
 - macOS or Linux with `sh`.
+- On macOS, if Claude Code will run in hc terminals: clear the quarantine flag on the
+  Homebrew `claude-code` binary, and again after each `brew upgrade claude-code`, then
+  check that it starts. If `claude --version` prints nothing, upgrade the cask and repeat
+  (Homebrew 2.1.323 hung at launch on one Mac even with the flag cleared):
+
+  ```sh
+  xattr -d com.apple.quarantine "$(readlink -f "$(brew --prefix)/bin/claude")"
+  claude --version
+  ```
 
 ## Steps
 
